@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Search,
   Sigma,
+  Sparkles,
   StickyNote,
   Sun,
   Timer,
@@ -24,8 +25,9 @@ import { QUIZ_QUESTIONS } from './data/quiz'
 import { MathText } from './components/MathText'
 import { LabsPanel } from './components/LabsPanel'
 import { PyqPanel } from './components/PyqPanel'
+import { AiAssistant } from './components/AiAssistant'
 
-type TabId = 'syllabus' | 'tips' | 'formulas' | 'labs' | 'pyqs' | 'quiz'
+type TabId = 'syllabus' | 'tips' | 'formulas' | 'labs' | 'pyqs' | 'ai' | 'quiz'
 
 const STORAGE_COMPLETED = 'gate-cs-completed'
 const STORAGE_BOOKMARKS = 'gate-cs-bookmarks'
@@ -253,6 +255,13 @@ export default function App() {
           Important Topics &amp; PYQs
         </button>
         <button
+          className={`tab-btn ${tab === 'ai' ? 'active' : ''}`}
+          onClick={() => setTab('ai')}
+        >
+          <Sparkles size={16} />
+          AI Tutor
+        </button>
+        <button
           className={`tab-btn ${tab === 'quiz' ? 'active' : ''}`}
           onClick={() => setTab('quiz')}
         >
@@ -464,6 +473,8 @@ export default function App() {
         {tab === 'labs' && <LabsPanel />}
 
         {tab === 'pyqs' && <PyqPanel />}
+
+        {tab === 'ai' && <AiAssistant />}
 
         {tab === 'quiz' && (
           <section className="quiz-section">
