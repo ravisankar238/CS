@@ -619,3 +619,200 @@ h4 {
     width: 150px;
   }
 }
+
+.notes-box textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.notes-box textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.sheet-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.quiz-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.palette-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.palette-btn {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+.palette-btn.answered {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.15rem;
+}
+
+.lab-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.lab-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.lab-title h3 {
+  color: var(--heading);
+  font-size: 1.05rem;
+}
+
+.lab-title p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.lab-inputs {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.lab-inputs.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lab-inputs label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.lab-inputs input[type='text'],
+.lab-inputs input[type='number'],
+.lab-inputs select {
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.inline-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.lab-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.lab-results > div {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.lab-results span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.lab-results strong {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--heading);
+}
+
+.bit-split {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.bit-seg {
+  flex: 1;
+  text-align: center;
+  padding: 0.45rem;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.bit-seg.tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bit-seg.index {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+}
+
+.bit-seg.offset {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+
+.lab-error {
+  color: var(--danger);
+  font-size: 0.88rem;
+}
+
+@media print {
+  .topbar,
+  .nav-tabs,
+  .progress-strip,
+  .sheet-toolbar {
+    display: none !important;
+  }
+}

@@ -8,20 +8,26 @@ import {
   HelpCircle,
   Lightbulb,
   Moon,
+  Printer,
   RotateCcw,
   Search,
   Sigma,
+  StickyNote,
   Sun,
+  Timer,
+  Wrench,
 } from 'lucide-react'
 import { GATE_CS_SECTIONS } from './data/syllabus'
 import { EXAM_TIPS, type TipCategory } from './data/tips'
 import { QUIZ_QUESTIONS } from './data/quiz'
 import { MathText } from './components/MathText'
+import { LabsPanel } from './components/LabsPanel'
 
-type TabId = 'syllabus' | 'tips' | 'formulas' | 'quiz'
+type TabId = 'syllabus' | 'tips' | 'formulas' | 'labs' | 'quiz'
 
 const STORAGE_COMPLETED = 'gate-cs-completed'
 const STORAGE_BOOKMARKS = 'gate-cs-bookmarks'
+const STORAGE_NOTES = 'gate-cs-notes'
 const STORAGE_THEME = 'gate-cs-theme'
 
 export default function App() {
@@ -51,6 +57,33 @@ export default function App() {
   })
 
   const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [notes, setNotes] = useState<Record<string, string>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_NOTES) || '{}')
+    } catch {
+      return {}
+    }
+  })
+  const [quizSeconds, setQuizSeconds] = useState(15 * 60)
+  const [timerRunning, setTimerRunning] = useState(false)
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_NOTES, JSON.stringify(notes))
+  }, [notes])
+
+  useEffect(() => {
+    if (!timerRunning || quizSeconds <= 0) return
+    const id = window.setInterval(() => {
+      setQuizSeconds((s) => (s > 0 ? s - 1 : 0))
+    }, 1000)
+    return () => window.clearInterval(id)
+  }, [timerRunning, quizSeconds])
+
+  const formatTimer = (sec: number) => {
+    const m = Math.floor(sec / 60)
+    const s = sec % 60
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+  }
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -204,6 +237,13 @@ export default function App() {
           Formula Sheet
         </button>
         <button
+          className={`tab-btn ${tab === 'labs' ? 'active' : ''}`}
+          onClick={() => setTab('labs')}
+        >
+          <Wrench size={16} />
+          Visual Labs
+        </button>
+        <button
           className={`tab-btn ${tab === 'quiz' ? 'active' : ''}`}
           onClick={() => setTab('quiz')}
         >
@@ -316,6 +356,23 @@ export default function App() {
                   ))}
                 </ul>
               </div>
+
+              <div className="detail-block notes-box">
+                <h3>
+                  <StickyNote size={17} /> My Study Notes (Saved Locally)
+                </h3>
+                <textarea
+                  value={notes[activeSection.id] || ''}
+                  onChange={(e) =>
+                    setNotes((prev) => ({
+                      ...prev,
+                      [activeSection.id]: e.target.value,
+                    }))
+                  }
+                  placeholder={`Write your key takeaways, weak areas, or shortcuts for ${activeSection.title}...`}
+                  rows={4}
+                />
+              </div>
             </article>
           </div>
         )}
@@ -371,6 +428,12 @@ export default function App() {
 
         {tab === 'formulas' && (
           <section className="formula-sheet">
+            <div className="sheet-toolbar">
+              <span>{allFormulas.length} formulas matching</span>
+              <button className="tab-btn" onClick={() => window.print()}>
+                <Printer size={15} /> Print Formula Sheet
+              </button>
+            </div>
             <div className="formula-grid large">
               {allFormulas.map((f) => (
                 <div key={`${f.sectionCode}-${f.label}`} className="formula-card">
@@ -389,6 +452,8 @@ export default function App() {
           </section>
         )}
 
+        {tab === 'labs' && <LabsPanel />}
+
         {tab === 'quiz' && (
           <section className="quiz-section">
             <div className="quiz-header">
@@ -396,14 +461,45 @@ export default function App() {
                 <h2>Quick Practice Quiz</h2>
                 <p>Official GATE MCQ marking: +marks for correct, −marks/3 for wrong.</p>
               </div>
-              <div className="quiz-score-box">
-                <span>
-                  Score: <strong>{quizScore.score.toFixed(2)}</strong> / {quizScore.totalMarks}
-                </span>
-                <button className="icon-btn" onClick={() => setAnswers({})} title="Reset quiz">
-                  <RotateCcw size={16} />
+              <div className="quiz-controls">
+                <button
+                  className={`tab-btn ${timerRunning ? 'active' : ''}`}
+                  onClick={() => setTimerRunning((r) => !r)}
+                >
+                  <Timer size={15} /> {formatTimer(quizSeconds)}
                 </button>
+                <div className="quiz-score-box">
+                  <span>
+                    Score: <strong>{quizScore.score.toFixed(2)}</strong> / {quizScore.totalMarks}
+                  </span>
+                  <button
+                    className="icon-btn"
+                    onClick={() => {
+                      setAnswers({})
+                      setQuizSeconds(15 * 60)
+                      setTimerRunning(false)
+                    }}
+                    title="Reset quiz & timer"
+                  >
+                    <RotateCcw size={16} />
+                  </button>
+                </div>
               </div>
+            </div>
+
+            <div className="palette-bar" aria-label="Question palette">
+              {QUIZ_QUESTIONS.map((q, idx) => {
+                const isDone = answers[q.id] !== undefined
+                return (
+                  <a
+                    key={q.id}
+                    href={`#quiz-${q.id}`}
+                    className={`palette-btn ${isDone ? 'answered' : ''}`}
+                  >
+                    Q{idx + 1}
+                  </a>
+                )
+              })}
             </div>
 
             <div className="quiz-list">
@@ -411,7 +507,7 @@ export default function App() {
                 const chosen = answers[q.id]
                 const isAnswered = chosen !== undefined
                 return (
-                  <article key={q.id} className="quiz-card">
+                  <article key={q.id} id={`quiz-${q.id}`} className="quiz-card">
                     <div className="meta-row">
                       <span className="pill">Q{idx + 1}</span>
                       <span className="pill accent">{q.subject}</span>
