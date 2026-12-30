@@ -1,16 +1,16 @@
 :root {
-  --bg: #090f0e;
-  --bg-elevated: #0f1918;
-  --card: #142220;
-  --border: rgba(45, 212, 191, 0.16);
-  --text: #e2eeec;
-  --text-muted: #8fa9a5;
-  --heading: #f3fbfa;
-  --accent: #14b8a6;
-  --accent-soft: rgba(20, 184, 166, 0.14);
-  --success: #10b981;
-  --danger: #f43f5e;
-  --warning: #f59e0b;
+  --bg: #0c0a0f;
+  --bg-elevated: #14111a;
+  --card: #1c1824;
+  --border: rgba(249, 115, 22, 0.2);
+  --text: #efeaf6;
+  --text-muted: #a69ab8;
+  --heading: #fdfbff;
+  --accent: #f97316;
+  --accent-soft: rgba(249, 115, 22, 0.14);
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #eab308;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'Fira Code', monospace;
@@ -18,15 +18,15 @@
 }
 
 [data-theme='light'] {
-  --bg: #f6f4ee;
+  --bg: #fff8f3;
   --bg-elevated: #ffffff;
-  --card: #fcfbf7;
-  --border: rgba(15, 118, 110, 0.16);
-  --text: #162624;
-  --text-muted: #526b67;
-  --heading: #0a1b19;
-  --accent: #0f766e;
-  --accent-soft: rgba(15, 118, 110, 0.1);
+  --card: #fffaf6;
+  --border: rgba(234, 88, 12, 0.18);
+  --text: #271a14;
+  --text-muted: #785d4f;
+  --heading: #170d08;
+  --accent: #ea580c;
+  --accent-soft: rgba(234, 88, 12, 0.1);
 }
 
 * {
