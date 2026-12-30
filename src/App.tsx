@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   Circle,
+  FileText,
   FlaskConical,
   HelpCircle,
   Lightbulb,
@@ -22,8 +23,9 @@ import { EXAM_TIPS, type TipCategory } from './data/tips'
 import { QUIZ_QUESTIONS } from './data/quiz'
 import { MathText } from './components/MathText'
 import { LabsPanel } from './components/LabsPanel'
+import { PyqPanel } from './components/PyqPanel'
 
-type TabId = 'syllabus' | 'tips' | 'formulas' | 'labs' | 'quiz'
+type TabId = 'syllabus' | 'tips' | 'formulas' | 'labs' | 'pyqs' | 'quiz'
 
 const STORAGE_COMPLETED = 'gate-cs-completed'
 const STORAGE_BOOKMARKS = 'gate-cs-bookmarks'
@@ -244,6 +246,13 @@ export default function App() {
           Visual Labs
         </button>
         <button
+          className={`tab-btn ${tab === 'pyqs' ? 'active' : ''}`}
+          onClick={() => setTab('pyqs')}
+        >
+          <FileText size={16} />
+          Important Topics &amp; PYQs
+        </button>
+        <button
           className={`tab-btn ${tab === 'quiz' ? 'active' : ''}`}
           onClick={() => setTab('quiz')}
         >
@@ -453,6 +462,8 @@ export default function App() {
         )}
 
         {tab === 'labs' && <LabsPanel />}
+
+        {tab === 'pyqs' && <PyqPanel />}
 
         {tab === 'quiz' && (
           <section className="quiz-section">
