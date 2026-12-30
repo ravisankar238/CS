@@ -1,4 +1,4 @@
-# GATE CS Studio
+# GATE CS
 
 Interactive web platform covering the complete official **GATE Computer Science & Information Technology (CS)** syllabus (11 sections), built with React, TypeScript, Vite, and KaTeX.
 
